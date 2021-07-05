@@ -1,10 +1,8 @@
-# JavaScript 環境周り
-
-## Node.js（ノード） とは
+# Node.js（ノード） とは
 
 ---
 
-## npm とは
+# npm とは
 
 - Node Package Manager の略。
 - JavaScript 系のパッケージをインストールしたり、アンインストールしたり、更新したりするツール。
@@ -53,16 +51,10 @@ npm run format
 // `./node_modules/.bin/prettier  --write .`と同じ結果
 ```
 
----
+# Webpack とは
 
-## Webpack とは
+# Babel とは
 
----
+# TypeScript とは
 
-## Babel とは
-
----
-
-## TypeScript とは
-
-## Deno(ディーノ) とは
+# Deno(ディーノ) とは
