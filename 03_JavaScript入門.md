@@ -108,9 +108,9 @@ JavaScript の場合は JSON 文字列はオブジェクトとして扱われ、
 ## 作成
 
 ```javascript
-const jsonData = {
+const jsonObject = {
   city: "東京",
-  formed: 2016,
+  year: 2016,
   active: true,
   members: [
     {
@@ -123,17 +123,23 @@ const jsonData = {
     },
   ],
 };
-console.log(jsonData);
-// Object { city: "東京", formed: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }] }
+console.log(jsonObject);
+// Object { city: "東京", year: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }] }
 ```
 
 ## 参照
 
 ```javascript
-const city = jsonData.city;
-const active = jsonData.active;
-const members = jsonData.members[0];
-const membersName = jsonData.members[0].name;
+const city = jsonObject.city;
+const active = jsonObject.active;
+const members = jsonObject.members[0];
+const membersName = jsonObject.members[0].name;
+
+// このような書き方も出来る、key名が特殊文字なんかだと、こうしないとダメな場合もある
+// const city = jsonObject["city"];
+// const active = jsonObject["active"];
+// const members = jsonObject["members"][0];
+// const membersName = jsonObject["members"][0]["name"];
 
 console.log(city);
 // "東京"
@@ -150,18 +156,76 @@ console.log(membersName);
 
 ## 追加
 
+```javascript
+jsonObject.mail = "hoge@fuga.com";
+// jsonObject["mail"] = "hoge@fuga.com";
+console.log(jsonObject);
+
+// Object { city: "東京", year: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }], mail: "hoge@fuga.com" }
+```
 
 ## 更新
 
+```javascript
+jsonObject.city = "埼玉";
+// jsonObject["city"] = "埼玉";
+console.log(jsonObject);
+
+// Object { city: "埼玉", year: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }] }
+```
+
 ## 削除
+
+削除は特殊
+
+```javascript
+delete jsonObject.city;
+// delete jsonObject["city"];
+console.log(jsonObject);
+
+// Object { year: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }] }
+```
 
 ## JSON オブジェクトから文字列に変換
 
 画面に埋め込んだり、ログに出したり、ただの文字列に変換したい場合は結構あります。
 
+```javascript
+const jsonString = JSON.stringify(jsonObject);
+console.log(jsonString);
+// '{"city":"東京","formed":2016,"active":true,"members":[{"name":"山田","age":29},{"name":"佐藤","age":31}]}'
+
+// 小技
+const wazaJsonString = JSON.stringify(jsonObject, null, 2);
+console.log(wazaJsonString);
+// '{
+//   "city": "東京",
+//   "formed": 2016,
+//   "active": true,
+//   "members": [
+//     {
+//       "name": "山田",
+//       "age": 29
+//     },
+//     {
+//       "name": "佐藤",
+//       "age": 31
+//     }
+//   ]
+// }'
+```
+
 ## 文字列から JSON オブジェクトに変換
 
 その逆、こちらも結構ある。
+
+```javascript
+const json = '{"city":"東京","formed":2016,"active":true,"members":[{"name":"山田","age":29},{"name":"佐藤","age":31}]}';
+const jsonObject = JSON.parse(json);
+
+console.log(jsonObject);
+// Object { city: "東京", formed: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }] }
+```
 
 # ループ
 
