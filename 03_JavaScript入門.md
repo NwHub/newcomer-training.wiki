@@ -1,3 +1,9 @@
+# JavaScript を軽く確認する方法
+
+mozilla の JavaScript リファレンスで`forEach`や`filter`等を検索すると実行環境があります。
+
+https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach
+
 # JavaScript で重要なこと 3 つ
 
 最初に JavaScript において重要な３つのことを覚えましょう！
@@ -220,7 +226,8 @@ console.log(wazaJsonString);
 その逆、こちらも結構ある。
 
 ```javascript
-const json = '{"city":"東京","formed":2016,"active":true,"members":[{"name":"山田","age":29},{"name":"佐藤","age":31}]}';
+const json =
+  '{"city":"東京","formed":2016,"active":true,"members":[{"name":"山田","age":29},{"name":"佐藤","age":31}]}';
 const jsonObject = JSON.parse(json);
 
 console.log(jsonObject);
@@ -229,7 +236,65 @@ console.log(jsonObject);
 
 # ループ
 
-## ループして配列をつくる
+ループの仕方はいくつかありますが、4 つ覚えれば OK です。
+
+## for 文
+
+```javascript
+for (let step = 0; step < 5; step++) {
+  // 値が 0 から 4 まで計 5 回実行される
+  console.log("一歩西に歩く");
+}
+```
+
+## while 文
+
+```javascript
+let n = 0;
+while (n < 5) {
+  // 値が 0 から 4 まで計 5 回実行される
+  console.log("一歩西に歩く");
+  n++;
+  // n = n + 1
+  // n += 1
+}
+```
+
+## for...of 文
+
+```javascript
+const strArray = ["a", "b", "c"];
+for (let str of strArray) {
+  console.log(str);
+  // a, b, c が出力される
+}
+```
+
+## forEach
+
+今風、高速、慣れると見やすい。  
+全部これでいいじゃん、と思うところだが、すごい制約がある。
+
+- ループを途中で止められない
+- 非同期処理がループないで行えない（async-await）
+
+使いどころには注意する必要があるが、積極的に使っていきたい。  
+逆説的に`forEach`が使われている場合は絶対全部ループするし、非同期処理もない、と言える。
+
+```javascript
+const strArray = ["a", "b", "c"];
+strArray.forEach((str) => console.log(str));
+// a, b, c が出力される
+
+// ちなみに丁寧に書くとこうなる
+// strArray.forEach(
+//     function (str) {
+//          console.log(str);
+//     }
+// );
+```
+
+# ループして配列をつくる
 
 # 配列に追加
 
