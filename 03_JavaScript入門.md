@@ -46,9 +46,122 @@ import axios from "axios";
 
 # 変数
 
+JavaScript は型を指定する必要がないので、覚えることは 2 つです。
+
+変更不可
+
+```javascript
+const aaa = "abc";
+
+// 書き換えできない
+//　× aaa = "def";
+```
+
+変更可能
+
+```javascript
+let aaa = "abc";
+
+// 書き換え可能
+aaa = "def";
+```
+
+可能な限り書換不能の`const`を使うようにしましょう。  
+「書き換えられた方が便利では？」と思うかも知れませんが、後から見たとき「書き変わる変数」というのは処理が追いにくく、また意図しない変更がバグの元になったりします。（あとはメモリ効率がちょっとよかったり）  
+やっていくうちに「あー、書き変わらない方が安心できる」と思うようになってきます。
+
 # 文字列結合
 
-# json
+文字列結合はよく使います。
+2 通り方法がありますが、` ` `（バッククオート）を使う方法が今風です。
+
+` ` `（バッククオート）を使う方法
+
+```javascript
+const day = "7月1日";
+const weather = "晴れ";
+
+console.log(`${day}は${weather}です。`);
+// 7月1日は晴れです。
+```
+
+`+`を使う方法
+
+```javascript
+const day = "7月1日";
+const weather = "晴れ";
+
+console.log(day + "は" + weather + "です。");
+// 7月1日は晴れです。
+```
+
+# JSON
+
+JSON はただの文字列ですが、決められたルールで記述することで多くのプログラミング言語で JSON を読み込む(パースする)したり生成したりすることができます。  
+JavaScript の場合は JSON 文字列はオブジェクトとして扱われ、参照・追加・更新・削除が行えます。
+
+詳しくはこちらを一読
+[https://developer.mozilla.org/ja/docs/Learn/JavaScript/Objects/JSON](https://developer.mozilla.org/ja/docs/Learn/JavaScript/Objects/JSON)
+
+ブラウザとサーバーでデータをやり取りする場合も JSON を使う場合が多いです。（AJax とか）
+
+## 作成
+
+```javascript
+const jsonData = {
+  city: "東京",
+  formed: 2016,
+  active: true,
+  members: [
+    {
+      name: "山田",
+      age: 29,
+    },
+    {
+      name: "佐藤",
+      age: 31,
+    },
+  ],
+};
+console.log(jsonData);
+// Object { city: "東京", formed: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }] }
+```
+
+## 参照
+
+```javascript
+const city = jsonData.city;
+const active = jsonData.active;
+const members = jsonData.members[0];
+const membersName = jsonData.members[0].name;
+
+console.log(city);
+// "東京"
+
+console.log(active);
+// true
+
+console.log(members);
+// Object { name: "山田", age: 29 }
+
+console.log(membersName);
+// "山田"
+```
+
+## 追加
+
+
+## 更新
+
+## 削除
+
+## JSON オブジェクトから文字列に変換
+
+画面に埋め込んだり、ログに出したり、ただの文字列に変換したい場合は結構あります。
+
+## 文字列から JSON オブジェクトに変換
+
+その逆、こちらも結構ある。
 
 # ループ
 
