@@ -13,7 +13,7 @@ https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Ar
 Node.js やブラウザ（Chrome/Safari/Firefox）など、動作する環境によって記述方法が変わります。  
 別に珍しいことではなく、どの言語でも、たとえば Java でもバージョンによって書き方が変わりますが、
 JavaScript はその差が激しく、また更新も頻繁です。  
-加えて、Java は JVM 上でしか動かないけれど、JavaScript は様々な環境で動作することもあり、問題はどんどん複雑化して行きます。
+加えて、Java は JVM 上でしか動かないけれど、JavaScript は様々な環境で動作することもあり、問題はどんどん複雑化して行きます。  
 一応解決する方法はいくつかあり、Babel(+Webpack)などが提供する、様々な環境で動作する JavaScript に変換、もしくは TypeScript で記載し JavaScript に変換などがこれに該当します。
 これらの変換をトランスパイルと呼びます。（コンパイルのイメージに近い）
 
@@ -297,6 +297,33 @@ strArray.forEach((str) => console.log(str));
 ```
 
 # ループして配列をつくる
+
+「配列を加工して、別の配列を作る」という状況に非常に多く遭遇します。  
+その際に使用されるのが`filter`、`map`、`reduce`などで、これらはループと配列を作る作業を同時にすることができます。  
+非常に強力で慣れてくると、これらばかり使いたくなりますが、使い方には癖があるので、とりあえず`map`だけ覚えておきましょう。
+
+```javascript
+// 配列の文字列に「new_」の接頭語を追加する
+const strArray = ["a", "b", "c"];
+
+// `new_${str}`の文字列が新しい配列に詰め込まれていく
+const newStrArray = strArray.map((str) => `new_${str}`);
+
+// 新しい配列 newStrArray の中身
+console.log(newStrArray);
+// Array ["new_a", "new_b", "new_c"]
+
+// ちなみに strArray の中身は変わらず
+console.log(strArray);
+// Array ["a", "b", "c"]
+
+// 丁寧版
+// const newStrArray = strArray.map(
+//     function (str) {
+//         return `new_${str}`;
+//     }
+// );
+```
 
 # 配列に追加
 
