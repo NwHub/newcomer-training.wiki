@@ -4,6 +4,8 @@ mozilla の JavaScript リファレンスで`forEach`や`filter`等を検索す�
 
 https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach
 
+---
+
 # JavaScript で重要なこと 3 つ
 
 最初に JavaScript において重要な３つのことを覚えましょう！
@@ -28,6 +30,8 @@ JavaScript ではサブルーチンのことを「メソッド」ではなく、
 Java の場合は「オブジェクト指向に則り、オブジェクトを作成せよ」ですが、JavaScript は「配列をつくり、加工して、また配列をつくる」です。（データ指向プログラミングや関数型プログラミングと呼ばれたりします）  
 JavaScript でもオブジェクトを作ることはできますが、オブジェクト指向は`うんこ`なんで、不要です。
 
+---
+
 # パッケージ読込
 
 `npm install xxx`でインストールしたパッケージを使用するには`require`でパッケージを指定します。
@@ -49,6 +53,8 @@ import axios from "axios";
 - webpack + tsc
 - ts-loder
 - tsc
+
+---
 
 # 変数
 
@@ -76,6 +82,8 @@ aaa = "def";
 「書き換えられた方が便利では？」と思うかも知れませんが、後から見たとき「書き変わる変数」というのは処理が追いにくく、また意図しない変更がバグの元になったりします。（あとはメモリ効率がちょっとよかったり）  
 やっていくうちに「あー、書き変わらない方が安心できる」と思うようになってきます。
 
+---
+
 # 文字列結合
 
 文字列結合はよく使います。
@@ -100,6 +108,8 @@ const weather = "晴れ";
 console.log(day + "は" + weather + "です。");
 // 7月1日は晴れです。
 ```
+
+---
 
 # JSON
 
@@ -234,9 +244,13 @@ console.log(jsonObject);
 // Object { city: "東京", formed: 2016, active: true, members: Array [Object { name: "山田", age: 29 }, Object { name: "佐藤", age: 31 }] }
 ```
 
+---
+
 # ループ
 
 ループの仕方はいくつかありますが、4 つ覚えれば OK です。
+
+---
 
 ## for 文
 
@@ -248,6 +262,8 @@ for (let step = 0; step < 5; step++) {
   console.log("一歩西に歩く");
 }
 ```
+
+---
 
 ## while 文
 
@@ -296,6 +312,8 @@ strArray.forEach((str) => console.log(str));
 // );
 ```
 
+---
+
 # ループして配列をつくる
 
 「配列を加工して、別の配列を作る」という状況に非常に多く遭遇します。  
@@ -324,6 +342,8 @@ console.log(strArray);
 //     }
 // );
 ```
+
+---
 
 # 配列に追加
 

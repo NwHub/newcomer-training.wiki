@@ -1,7 +1,5 @@
 # Node.js（ノード） とは
 
----
-
 # npm とは
 
 - Node Package Manager の略。
@@ -21,6 +19,8 @@
 npm install
 ```
 
+---
+
 ## バッケージをインストール
 
 `npm install`にパッケージ名を指定すると指定したパッケージをインストールする。  
@@ -29,6 +29,8 @@ npm install
 ```shell
 npm install `パッケージ名`
 ```
+
+---
 
 ## package.json の scripts に記載して実行
 
@@ -50,6 +52,8 @@ package.json の scripts に記載することにより、`npm run 定義した�
 npm run format
 // `./node_modules/.bin/prettier  --write .`と同じ結果
 ```
+
+---
 
 # Webpack とは
 
